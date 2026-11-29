@@ -4,6 +4,10 @@ All notable changes to floe are documented here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+### Fixed
+
+- `install.sh` no longer tells you to run `floe init` after an upgrade, which a configured Mac does not need.
+
 ## [0.2.1] - 2026-11-29
 
 ### Fixed

@@ -35,9 +35,9 @@ case ":$PATH:" in
   *":$INSTALL_DIR:"*) ;;
   *) echo "Add it to your PATH: export PATH=\"$INSTALL_DIR:\$PATH\"" ;;
 esac
-echo "Get started: floe init"
-
-if [ "$UPGRADE" = true ]; then
+if [ "$UPGRADE" = false ]; then
+  echo "Get started: floe init"
+else
   echo ""
   echo "Note: macOS ties Full Disk Access to the exact binary, so this upgrade cleared it."
   echo "If you use the daily schedule, re-grant it: System Settings → Privacy & Security →"
