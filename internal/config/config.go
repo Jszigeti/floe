@@ -48,6 +48,8 @@ func DefaultExcludes(home string) []string {
 	return []string{
 		filepath.Join(home, "Library/Mobile Documents"),
 		filepath.Join(home, "Library/CloudStorage"),
+		// iCloud Drive's own state, rebuilt by macOS, which keeps copies of files waiting to upload.
+		filepath.Join(home, "Library/Application Support/CloudDocs"),
 		filepath.Join(home, "Library/Caches"),
 		filepath.Join(home, "Library/Containers/com.docker.docker"),
 		filepath.Join(home, "Library/Developer"),

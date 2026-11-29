@@ -4,6 +4,10 @@ All notable changes to floe are documented here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+### Changed
+
+- New default exclude `~/Library/Application Support/CloudDocs`, iCloud Drive's own state. It keeps copies of files waiting to upload, and one snapshot grew by 90 GiB from it alone. A new install gets it from `floe init`; an existing config keeps its list, so add it to its `exclude`.
+
 ### Fixed
 
 - `install.sh` no longer tells you to run `floe init` after an upgrade, which a configured Mac does not need.
