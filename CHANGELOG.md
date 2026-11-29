@@ -4,6 +4,8 @@ All notable changes to floe are documented here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-11-29
+
 ### Changed
 
 - New default exclude `~/Library/Application Support/CloudDocs`, iCloud Drive's own state. It keeps copies of files waiting to upload, and one snapshot grew by 90 GiB from it alone. A new install gets it from `floe init`; an existing config keeps its list, so add it to its `exclude`.
@@ -92,7 +94,8 @@ All notable changes to floe are documented here. The format follows [Keep a Chan
 - Notifications: failures and low quota immediately, weekly health digest, never a per-backup ping.
 - Distribution: `install.sh` one-liner, GitHub Releases (darwin arm64/amd64) and `go install`.
 
-[Unreleased]: https://github.com/Jszigeti/floe/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/Jszigeti/floe/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/Jszigeti/floe/releases/tag/v0.2.2
 [0.2.1]: https://github.com/Jszigeti/floe/releases/tag/v0.2.1
 [0.2.0]: https://github.com/Jszigeti/floe/releases/tag/v0.2.0
 [0.1.5]: https://github.com/Jszigeti/floe/releases/tag/v0.1.5
