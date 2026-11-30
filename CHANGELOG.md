@@ -4,6 +4,10 @@ All notable changes to floe are documented here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+### Fixed
+
+- `floe doctor` reported the schedule as fine when macOS had refused to launch the last scheduled backup (a code signing launch constraint, seen right after upgrades). It now fails and prints the command that reloads the schedule.
+
 ## [0.2.2] - 2026-11-29
 
 ### Changed

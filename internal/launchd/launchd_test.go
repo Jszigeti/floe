@@ -189,3 +189,14 @@ func TestUninstallRemovesPlistAndBootsOut(t *testing.T) {
 		t.Fatalf("uninstall must be idempotent, got error: %v", err)
 	}
 }
+
+func TestLaunchRefused(t *testing.T) {
+	refused := &run.Fake{Default: run.Response{Out: "\truns = 5\n\tlast exit reason = OS_REASON_CODESIGNING\n"}}
+	if !LaunchRefused(context.Background(), refused) {
+		t.Fatal("want refused when launchd reports a code signing exit")
+	}
+	ran := &run.Fake{Default: run.Response{Out: "\truns = 1\n\tlast exit code = 0\n"}}
+	if LaunchRefused(context.Background(), ran) {
+		t.Fatal("want not refused after a normal exit")
+	}
+}

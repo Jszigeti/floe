@@ -179,6 +179,9 @@ func newDoctorCmd(d Deps) *cobra.Command {
 					if !launchd.IsLoaded(ctx, d.Runner) {
 						return false, false, "launchagent not loaded — run `floe init`"
 					}
+					if pp, err := launchd.PlistPath(); err == nil && launchd.LaunchRefused(ctx, d.Runner) {
+						return false, false, "macOS refused to launch the last scheduled backup — reload the schedule: " + launchd.ReloadCommand(pp)
+					}
 					// An upgraded plist predating FLOE_SCHEDULED would silently stop
 					// reporting incomplete scheduled runs — surface that instead of
 					// claiming "complete" forever.

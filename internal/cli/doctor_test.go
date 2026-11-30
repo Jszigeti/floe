@@ -94,6 +94,30 @@ func TestDoctorFailsWhenScheduleNotLoaded(t *testing.T) {
 	}
 }
 
+func TestDoctorFailsWhenLaunchdRefusedTheBinary(t *testing.T) {
+	f := &run.Fake{}
+	setupHome(t, f)
+	f.Handler = func(c run.Cmd) (string, error) {
+		if len(c.Args) > 0 && c.Args[0] == "print" {
+			return "\tlast exit reason = OS_REASON_CODESIGNING\n", nil
+		}
+		if c.Name == "security" {
+			return "pw\n", nil
+		}
+		return "", nil
+	}
+	cmd := Root(Deps{Version: "t", Runner: f})
+	out := new(bytes.Buffer)
+	cmd.SetOut(out)
+	cmd.SetArgs([]string{"doctor"})
+	if err := cmd.Execute(); err == nil {
+		t.Fatal("doctor must exit non-zero when macOS refused to launch the scheduled backup")
+	}
+	if !strings.Contains(out.String(), "macOS refused to launch") || !strings.Contains(out.String(), "launchctl bootstrap") {
+		t.Fatalf("doctor output missing the refused launch and how to reload:\n%s", out.String())
+	}
+}
+
 func TestDoctorWarnsWhenScheduleMissingMarker(t *testing.T) {
 	f := &run.Fake{}
 	setupHome(t, f)

@@ -7,6 +7,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/Jszigeti/floe/internal/run"
 )
@@ -94,4 +95,16 @@ func Uninstall(ctx context.Context, r run.Runner) error {
 func IsLoaded(ctx context.Context, r run.Runner) bool {
 	_, err := r.Run(ctx, run.Cmd{Name: "launchctl", Args: []string{"print", guiDomain() + "/" + Label}})
 	return err == nil
+}
+
+// LaunchRefused reports whether macOS refused the last launch on code signing grounds
+// (a launch constraint violation), seen right after an upgrade and a Full Disk Access change.
+func LaunchRefused(ctx context.Context, r run.Runner) bool {
+	out, _ := r.Run(ctx, run.Cmd{Name: "launchctl", Args: []string{"print", guiDomain() + "/" + Label}})
+	return strings.Contains(out, "OS_REASON_CODESIGNING")
+}
+
+// ReloadCommand is the shell line that reloads the job, for a user to run.
+func ReloadCommand(plistPath string) string {
+	return fmt.Sprintf("launchctl bootout %[1]s '%[2]s'; launchctl bootstrap %[1]s '%[2]s'", guiDomain(), plistPath)
 }
