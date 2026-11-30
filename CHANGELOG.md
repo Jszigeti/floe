@@ -4,6 +4,8 @@ All notable changes to floe are documented here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-11-30
+
 ### Fixed
 
 - `floe doctor` reported the schedule as fine when macOS had refused to launch the last scheduled backup (a code signing launch constraint, seen right after upgrades). It now fails and prints the command that reloads the schedule.
@@ -98,7 +100,8 @@ All notable changes to floe are documented here. The format follows [Keep a Chan
 - Notifications: failures and low quota immediately, weekly health digest, never a per-backup ping.
 - Distribution: `install.sh` one-liner, GitHub Releases (darwin arm64/amd64) and `go install`.
 
-[Unreleased]: https://github.com/Jszigeti/floe/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/Jszigeti/floe/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/Jszigeti/floe/releases/tag/v0.2.3
 [0.2.2]: https://github.com/Jszigeti/floe/releases/tag/v0.2.2
 [0.2.1]: https://github.com/Jszigeti/floe/releases/tag/v0.2.1
 [0.2.0]: https://github.com/Jszigeti/floe/releases/tag/v0.2.0
